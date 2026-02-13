@@ -60,7 +60,7 @@
 				t1 = t * (4/5);
                 u1 = "Réaumur";
 			}
-			alert("Temperature is "+t1+" in "+u1);
+			return {"value": t1, "unit": u1};
 		}
 	    $(document).ready(function(){
 			$("button").click(function(){
@@ -73,6 +73,9 @@
 			   }
 			   
 			   var resultTemp = convertTemp(t, u);
+
+			   var message = "Temperature is "+resultTemp.value+" in "+resultTemp.unit;
+			   $('#result').html(message);
 			});
 		});
 	</script>
